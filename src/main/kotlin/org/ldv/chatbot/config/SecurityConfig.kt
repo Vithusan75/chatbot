@@ -3,11 +3,13 @@ package org.ldv.chatbot.config
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.security.web.SecurityFilterChain
 
 @Configuration
+@EnableWebSecurity
 class SecurityConfig {
 
     @Bean
@@ -15,26 +17,20 @@ class SecurityConfig {
         return BCryptPasswordEncoder()
     }
 
-
     @Bean
-    fun securityFilterChain(
-        http: HttpSecurity
-    ): SecurityFilterChain {
-
+    fun securityFilterChain(http: HttpSecurity): SecurityFilterChain {
         http
             .authorizeHttpRequests { auth ->
                 auth
                     .requestMatchers(
                         "/css/**",
                         "/js/**",
-                        https://psn.monlycee.net/annuaire           "/images/**",
+                        "/images/**",
+                        "/img/**",
                         "/vendor/**"
                     ).permitAll()
-                    .requestMatchers("/admin/**")
-                    .hasRole("ADMIN")
-
-                    .anyRequest()
-                    .authenticated()
+                    .requestMatchers("/admin/**").hasRole("ADMIN")
+                    .anyRequest().permitAll() // Provisoire : accès libre hors /admin/**
             }
             .formLogin { form ->
                 form

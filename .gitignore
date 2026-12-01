@@ -40,3 +40,11 @@ out/
 .kotlin
 
 src/main/resources/application.properties
+
+# Connexion utilisateur (authentification)
+src/main/kotlin/org/ldv/chatbot/config/SecurityConfig.kt
+src/main/resources/templates/auth/login.html
+src/main/kotlin/org/ldv/chatbot/model/entity/Utilisateur.kt
+src/main/kotlin/org/ldv/chatbot/model/entity/Role.kt
+src/main/kotlin/org/ldv/chatbot/model/dao/UtilisateurDAO.kt
+src/main/kotlin/org/ldv/chatbot/model/dao/RoleDAO.kt
